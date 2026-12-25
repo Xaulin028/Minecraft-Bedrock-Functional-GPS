@@ -1,0 +1,705 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.coptaine.gps.route": {
+   "loop": true,
+   "bones": {
+    "gps_c0": {
+     "position": [
+      "v.gps_c0_x ?? 0",
+      "v.gps_c0_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c0 ?? 0"
+    },
+    "gps_s1": {
+     "position": [
+      "v.gps_s1_x ?? 0",
+      "v.gps_s1_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s1_angle ?? 0"
+     ]
+    },
+    "gps_s1_line": {
+     "scale": [
+      "v.gps_s1_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c1": {
+     "position": [
+      "v.gps_c1_x ?? 0",
+      "v.gps_c1_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c1 ?? 0"
+    },
+    "gps_s2": {
+     "position": [
+      "v.gps_s2_x ?? 0",
+      "v.gps_s2_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s2_angle ?? 0"
+     ]
+    },
+    "gps_s2_line": {
+     "scale": [
+      "v.gps_s2_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c2": {
+     "position": [
+      "v.gps_c2_x ?? 0",
+      "v.gps_c2_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c2 ?? 0"
+    },
+    "gps_s3": {
+     "position": [
+      "v.gps_s3_x ?? 0",
+      "v.gps_s3_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s3_angle ?? 0"
+     ]
+    },
+    "gps_s3_line": {
+     "scale": [
+      "v.gps_s3_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c3": {
+     "position": [
+      "v.gps_c3_x ?? 0",
+      "v.gps_c3_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c3 ?? 0"
+    },
+    "gps_s4": {
+     "position": [
+      "v.gps_s4_x ?? 0",
+      "v.gps_s4_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s4_angle ?? 0"
+     ]
+    },
+    "gps_s4_line": {
+     "scale": [
+      "v.gps_s4_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c4": {
+     "position": [
+      "v.gps_c4_x ?? 0",
+      "v.gps_c4_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c4 ?? 0"
+    },
+    "gps_s5": {
+     "position": [
+      "v.gps_s5_x ?? 0",
+      "v.gps_s5_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s5_angle ?? 0"
+     ]
+    },
+    "gps_s5_line": {
+     "scale": [
+      "v.gps_s5_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c5": {
+     "position": [
+      "v.gps_c5_x ?? 0",
+      "v.gps_c5_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c5 ?? 0"
+    },
+    "gps_s6": {
+     "position": [
+      "v.gps_s6_x ?? 0",
+      "v.gps_s6_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s6_angle ?? 0"
+     ]
+    },
+    "gps_s6_line": {
+     "scale": [
+      "v.gps_s6_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c6": {
+     "position": [
+      "v.gps_c6_x ?? 0",
+      "v.gps_c6_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c6 ?? 0"
+    },
+    "gps_s7": {
+     "position": [
+      "v.gps_s7_x ?? 0",
+      "v.gps_s7_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s7_angle ?? 0"
+     ]
+    },
+    "gps_s7_line": {
+     "scale": [
+      "v.gps_s7_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c7": {
+     "position": [
+      "v.gps_c7_x ?? 0",
+      "v.gps_c7_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c7 ?? 0"
+    },
+    "gps_s8": {
+     "position": [
+      "v.gps_s8_x ?? 0",
+      "v.gps_s8_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s8_angle ?? 0"
+     ]
+    },
+    "gps_s8_line": {
+     "scale": [
+      "v.gps_s8_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c8": {
+     "position": [
+      "v.gps_c8_x ?? 0",
+      "v.gps_c8_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c8 ?? 0"
+    },
+    "gps_s9": {
+     "position": [
+      "v.gps_s9_x ?? 0",
+      "v.gps_s9_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s9_angle ?? 0"
+     ]
+    },
+    "gps_s9_line": {
+     "scale": [
+      "v.gps_s9_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c9": {
+     "position": [
+      "v.gps_c9_x ?? 0",
+      "v.gps_c9_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c9 ?? 0"
+    },
+    "gps_s10": {
+     "position": [
+      "v.gps_s10_x ?? 0",
+      "v.gps_s10_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s10_angle ?? 0"
+     ]
+    },
+    "gps_s10_line": {
+     "scale": [
+      "v.gps_s10_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c10": {
+     "position": [
+      "v.gps_c10_x ?? 0",
+      "v.gps_c10_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c10 ?? 0"
+    },
+    "gps_s11": {
+     "position": [
+      "v.gps_s11_x ?? 0",
+      "v.gps_s11_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s11_angle ?? 0"
+     ]
+    },
+    "gps_s11_line": {
+     "scale": [
+      "v.gps_s11_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c11": {
+     "position": [
+      "v.gps_c11_x ?? 0",
+      "v.gps_c11_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c11 ?? 0"
+    },
+    "gps_s12": {
+     "position": [
+      "v.gps_s12_x ?? 0",
+      "v.gps_s12_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s12_angle ?? 0"
+     ]
+    },
+    "gps_s12_line": {
+     "scale": [
+      "v.gps_s12_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c12": {
+     "position": [
+      "v.gps_c12_x ?? 0",
+      "v.gps_c12_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c12 ?? 0"
+    },
+    "gps_s13": {
+     "position": [
+      "v.gps_s13_x ?? 0",
+      "v.gps_s13_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s13_angle ?? 0"
+     ]
+    },
+    "gps_s13_line": {
+     "scale": [
+      "v.gps_s13_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c13": {
+     "position": [
+      "v.gps_c13_x ?? 0",
+      "v.gps_c13_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c13 ?? 0"
+    },
+    "gps_s14": {
+     "position": [
+      "v.gps_s14_x ?? 0",
+      "v.gps_s14_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s14_angle ?? 0"
+     ]
+    },
+    "gps_s14_line": {
+     "scale": [
+      "v.gps_s14_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c14": {
+     "position": [
+      "v.gps_c14_x ?? 0",
+      "v.gps_c14_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c14 ?? 0"
+    },
+    "gps_s15": {
+     "position": [
+      "v.gps_s15_x ?? 0",
+      "v.gps_s15_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s15_angle ?? 0"
+     ]
+    },
+    "gps_s15_line": {
+     "scale": [
+      "v.gps_s15_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c15": {
+     "position": [
+      "v.gps_c15_x ?? 0",
+      "v.gps_c15_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c15 ?? 0"
+    },
+    "gps_s16": {
+     "position": [
+      "v.gps_s16_x ?? 0",
+      "v.gps_s16_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s16_angle ?? 0"
+     ]
+    },
+    "gps_s16_line": {
+     "scale": [
+      "v.gps_s16_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c16": {
+     "position": [
+      "v.gps_c16_x ?? 0",
+      "v.gps_c16_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c16 ?? 0"
+    },
+    "gps_s17": {
+     "position": [
+      "v.gps_s17_x ?? 0",
+      "v.gps_s17_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s17_angle ?? 0"
+     ]
+    },
+    "gps_s17_line": {
+     "scale": [
+      "v.gps_s17_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c17": {
+     "position": [
+      "v.gps_c17_x ?? 0",
+      "v.gps_c17_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c17 ?? 0"
+    },
+    "gps_s18": {
+     "position": [
+      "v.gps_s18_x ?? 0",
+      "v.gps_s18_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s18_angle ?? 0"
+     ]
+    },
+    "gps_s18_line": {
+     "scale": [
+      "v.gps_s18_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c18": {
+     "position": [
+      "v.gps_c18_x ?? 0",
+      "v.gps_c18_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c18 ?? 0"
+    },
+    "gps_s19": {
+     "position": [
+      "v.gps_s19_x ?? 0",
+      "v.gps_s19_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s19_angle ?? 0"
+     ]
+    },
+    "gps_s19_line": {
+     "scale": [
+      "v.gps_s19_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c19": {
+     "position": [
+      "v.gps_c19_x ?? 0",
+      "v.gps_c19_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c19 ?? 0"
+    },
+    "gps_s20": {
+     "position": [
+      "v.gps_s20_x ?? 0",
+      "v.gps_s20_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s20_angle ?? 0"
+     ]
+    },
+    "gps_s20_line": {
+     "scale": [
+      "v.gps_s20_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c20": {
+     "position": [
+      "v.gps_c20_x ?? 0",
+      "v.gps_c20_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c20 ?? 0"
+    },
+    "gps_s21": {
+     "position": [
+      "v.gps_s21_x ?? 0",
+      "v.gps_s21_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s21_angle ?? 0"
+     ]
+    },
+    "gps_s21_line": {
+     "scale": [
+      "v.gps_s21_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c21": {
+     "position": [
+      "v.gps_c21_x ?? 0",
+      "v.gps_c21_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c21 ?? 0"
+    },
+    "gps_s22": {
+     "position": [
+      "v.gps_s22_x ?? 0",
+      "v.gps_s22_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s22_angle ?? 0"
+     ]
+    },
+    "gps_s22_line": {
+     "scale": [
+      "v.gps_s22_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c22": {
+     "position": [
+      "v.gps_c22_x ?? 0",
+      "v.gps_c22_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c22 ?? 0"
+    },
+    "gps_s23": {
+     "position": [
+      "v.gps_s23_x ?? 0",
+      "v.gps_s23_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s23_angle ?? 0"
+     ]
+    },
+    "gps_s23_line": {
+     "scale": [
+      "v.gps_s23_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c23": {
+     "position": [
+      "v.gps_c23_x ?? 0",
+      "v.gps_c23_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c23 ?? 0"
+    },
+    "gps_s24": {
+     "position": [
+      "v.gps_s24_x ?? 0",
+      "v.gps_s24_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s24_angle ?? 0"
+     ]
+    },
+    "gps_s24_line": {
+     "scale": [
+      "v.gps_s24_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c24": {
+     "position": [
+      "v.gps_c24_x ?? 0",
+      "v.gps_c24_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c24 ?? 0"
+    },
+    "gps_s25": {
+     "position": [
+      "v.gps_s25_x ?? 0",
+      "v.gps_s25_y ?? 0",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "v.gps_s25_angle ?? 0"
+     ]
+    },
+    "gps_s25_line": {
+     "scale": [
+      "v.gps_s25_len ?? 0",
+      1,
+      1
+     ]
+    },
+    "gps_c25": {
+     "position": [
+      "v.gps_c25_x ?? 0",
+      "v.gps_c25_y ?? 0",
+      0
+     ],
+     "scale": "v.gps_c25 ?? 0"
+    }
+   }
+  },
+  "animation.coptaine.gps.target": {
+   "loop": true,
+   "bones": {
+    "gps_target": {
+     "position": [
+      "v.gps_target_x",
+      "v.gps_target_y",
+      0
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,256 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.player.minimap.bound_to_edges": {
+      "loop": true,
+      "bones": {
+        "minimap": {
+          "relative_to": {
+            "rotation": "entity"
+          },
+          "rotation": [
+            0,
+            "v.gps_world_riding ? v.gps_world_riding_yaw : 0",
+            0
+          ]
+        },
+        "self": {
+          "rotation": [
+            0,
+            0,
+            "v.gps_world_sneaking || v.gps_world_sprinting ? q.camera_rotation(1) + 180 : 0"
+          ],
+          "position": [
+            "math.clamp(v.gps_world_x < v.min_x ? (v.gps_world_x - v.min_x) * v.x_cal : (v.gps_world_x > v.max_x ? (v.gps_world_x - v.max_x) * v.x_cal : 0), -8, 8)",
+            "math.clamp(v.gps_world_z < v.min_z ? (v.gps_world_z - v.min_z) * -v.z_cal : (v.gps_world_z > v.max_z? (v.gps_world_z - v.max_z) * -v.z_cal : 0), -8, 8)",
+            0
+          ],
+          "scale": "math.lerp(v.self_scale_min, v.self_scale_max, 1 - v.zoom)"
+        },
+        "bg": {
+          "scale": 1
+        },
+        "npc_1": {
+          "scale": "math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc1_x - math.clamp(v.gps_world_x, v.min_x, v.max_x)) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc1_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc1_z))), 0.000001))",
+            "(math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc1_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc1_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc1_z))), 0.000001))",
+            0
+          ]
+        },
+        "npc_2": {
+          "scale": "math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc2_x - math.clamp(v.gps_world_x, v.min_x, v.max_x)) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc2_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc2_z))), 0.000001))",
+            "(math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc2_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc2_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc2_z))), 0.000001))",
+            0
+          ]
+        },
+        "npc_3": {
+          "scale": "math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc3_x - math.clamp(v.gps_world_x, v.min_x, v.max_x)) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc3_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc3_z))), 0.000001))",
+            "(math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc3_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc3_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc3_z))), 0.000001))",
+            0
+          ]
+        },
+        "npc_4": {
+          "scale": "math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc4_x - math.clamp(v.gps_world_x, v.min_x, v.max_x)) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc4_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc4_z))), 0.000001))",
+            "(math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc4_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc4_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc4_z))), 0.000001))",
+            0
+          ]
+        },
+        "npc_5": {
+          "scale": "math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc5_x - math.clamp(v.gps_world_x, v.min_x, v.max_x)) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc5_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc5_z))), 0.000001))",
+            "(math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc5_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc5_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc5_z))), 0.000001))",
+            0
+          ]
+        },
+        "npc_6": {
+          "scale": "math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc6_x - math.clamp(v.gps_world_x, v.min_x, v.max_x)) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc6_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc6_z))), 0.000001))",
+            "(math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc6_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc6_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc6_z))), 0.000001))",
+            0
+          ]
+        },
+        "npc_7": {
+          "scale": "math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc7_x - math.clamp(v.gps_world_x, v.min_x, v.max_x)) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc7_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc7_z))), 0.000001))",
+            "(math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc7_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc7_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc7_z))), 0.000001))",
+            0
+          ]
+        },
+        "npc_8": {
+          "scale": "math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc8_x - math.clamp(v.gps_world_x, v.min_x, v.max_x)) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc8_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc8_z))), 0.000001))",
+            "(math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc8_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc8_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc8_z))), 0.000001))",
+            0
+          ]
+        },
+        "npc_9": {
+          "scale": "math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc9_x - math.clamp(v.gps_world_x, v.min_x, v.max_x)) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc9_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc9_z))), 0.000001))",
+            "(math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc9_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc9_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc9_z))), 0.000001))",
+            0
+          ]
+        },
+        "npc_10": {
+          "scale": "math.pow(v.gps_world_x - v.npc10_x, 2) + math.pow(v.gps_world_z - v.npc10_z, 2) > 10000 ? 0 : math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc10_x - math.clamp(v.gps_world_x, v.min_x, v.max_x)) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc10_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc10_z))), 0.000001))",
+            "(math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc10_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc10_x - math.clamp(v.gps_world_x, v.min_x, v.max_x))), math.abs((math.clamp(v.gps_world_z, v.min_z, v.max_z) - v.npc10_z))), 0.000001))",
+            0
+          ]
+        }
+      }
+    },
+    "animation.player.minimap.not_bound_to_edges": {
+      "loop": true,
+      "bones": {
+        "minimap": {
+          "relative_to": {
+            "rotation": "entity"
+          },
+          "rotation": [
+            0,
+            "v.gps_world_riding ? v.gps_world_riding_yaw : 0",
+            0
+          ]
+        },
+        "self": {
+          "rotation": [
+            0,
+            0,
+            "v.gps_world_sneaking || v.gps_world_sprinting ? q.camera_rotation(1) + 180 : 0"
+          ],
+          "scale": "math.lerp(v.self_scale_min, v.self_scale_max, 1 - v.zoom)"
+        },
+        "bg": {
+          "scale": 1
+        },
+        "npc_1": {
+          "scale": "math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc1_x - v.gps_world_x) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc1_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc1_z))), 0.000001))",
+            "(v.gps_world_z - v.npc1_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc1_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc1_z))), 0.000001))",
+            0
+          ]
+        },
+        "npc_2": {
+          "scale": "math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc2_x - v.gps_world_x) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc2_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc2_z))), 0.000001))",
+            "(v.gps_world_z - v.npc2_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc2_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc2_z))), 0.000001))",
+            0
+          ]
+        },
+        "npc_3": {
+          "scale": "math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc3_x - v.gps_world_x) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc3_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc3_z))), 0.000001))",
+            "(v.gps_world_z - v.npc3_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc3_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc3_z))), 0.000001))",
+            0
+          ]
+        },
+        "npc_4": {
+          "scale": "math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc4_x - v.gps_world_x) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc4_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc4_z))), 0.000001))",
+            "(v.gps_world_z - v.npc4_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc4_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc4_z))), 0.000001))",
+            0
+          ]
+        },
+        "npc_5": {
+          "scale": "math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc5_x - v.gps_world_x) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc5_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc5_z))), 0.000001))",
+            "(v.gps_world_z - v.npc5_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc5_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc5_z))), 0.000001))",
+            0
+          ]
+        },
+        "npc_6": {
+          "scale": "math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc6_x - v.gps_world_x) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc6_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc6_z))), 0.000001))",
+            "(v.gps_world_z - v.npc6_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc6_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc6_z))), 0.000001))",
+            0
+          ]
+        },
+        "npc_7": {
+          "scale": "math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc7_x - v.gps_world_x) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc7_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc7_z))), 0.000001))",
+            "(v.gps_world_z - v.npc7_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc7_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc7_z))), 0.000001))",
+            0
+          ]
+        },
+        "npc_8": {
+          "scale": "math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc8_x - v.gps_world_x) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc8_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc8_z))), 0.000001))",
+            "(v.gps_world_z - v.npc8_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc8_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc8_z))), 0.000001))",
+            0
+          ]
+        },
+        "npc_9": {
+          "scale": "math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc9_x - v.gps_world_x) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc9_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc9_z))), 0.000001))",
+            "(v.gps_world_z - v.npc9_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc9_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc9_z))), 0.000001))",
+            0
+          ]
+        },
+        "npc_10": {
+          "scale": "math.pow(v.gps_world_x - v.npc10_x, 2) + math.pow(v.gps_world_z - v.npc10_z, 2) > 10000 ? 0 : math.lerp(v.npc_scale_min, v.npc_scale_max, 1 - v.zoom)",
+          "position": [
+            "(v.npc10_x - v.gps_world_x) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc10_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc10_z))), 0.000001))",
+            "(v.gps_world_z - v.npc10_z) * math.min(v.x_cal, 8 / math.max(math.max(math.abs((v.npc10_x - v.gps_world_x)), math.abs((v.gps_world_z - v.npc10_z))), 0.000001))",
+            0
+          ]
+        }
+      }
+    },
+    "animation.player.minimap.setup": {
+      "loop": true,
+      "bones": {
+        "minimap": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.player.minimap.turn_on": {
+      "animation_length": 0.2,
+      "loop": "hold_on_last_frame",
+      "bones": {
+        "minimap": {
+          "scale": [
+            "v.gps_hud_scale",
+            "v.gps_hud_scale * math.clamp(q.anim_time * 5, 0, 1.0)",
+            "v.gps_hud_scale"
+          ]
+        }
+      }
+    },
+    "animation.player.minimap.turn_off": {
+      "animation_length": 0.2,
+      "loop": "hold_on_last_frame",
+      "bones": {
+        "minimap": {
+          "scale": [
+            "v.gps_hud_scale",
+            "v.gps_hud_scale * math.clamp(1 - q.anim_time * 5, 0, 1.0)",
+            "v.gps_hud_scale"
+          ]
+        }
+      }
+    }
+  }
+}

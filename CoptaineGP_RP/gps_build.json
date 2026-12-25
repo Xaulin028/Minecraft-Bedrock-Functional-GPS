@@ -1,0 +1,46 @@
+{
+  "version": [
+    1,
+    1,
+    17
+  ],
+  "schema": 120,
+  "codec": "route-v4-points26-anchor",
+  "bp_uuid": "1e92f2bb-f0b8-5af6-b74d-537075d8abba",
+  "rp_uuid": "e5f52a7c-b4f3-58ab-9989-f5de7f731a37",
+  "navigation_sha256": "8c049b317328a9354eb2fcf73dd0fb010d6526d77e7a41bfe04b3cc3cd0308d2",
+  "render_pipeline": "hud-render-pass-v3-points",
+  "visual_style": "graphite-cyan-route-v1",
+  "menu_safety": "world-state-hud-v2",
+  "sha256": {
+    "BP": {
+      "manifest.json": "7a400c369ddde2258fef2924ee33de838e2257b8f1ce79f8c48fcf26eefe77fb",
+      "entities/player.json": "522eb2aa2fed5c86047a6458650bef8442a50be9f25049ececcc3e1baefa410c",
+      "items/gps.json": "26fe166cb70dc6cb8bf1de474c77440c33be114b23a44e8bd6678a1d82e91551",
+      "items/minimap.json": "271882390ab54d11ecc2038d6c4079ad210a95166a5da11251fd20cf91cf0252",
+      "scripts/main.js": "1f5c00ed0082fec9828de1e84bd8728369f0f2c8fc49c6161db73b996f1707d6",
+      "scripts/protocol.js": "c3558c9c14e60b2d03b85dc46c169c30a275a94c45f1f2cdf6b267a1b47f8096",
+      "scripts/router.js": "05ba1673a13eb2d085bf6213a51fc5f687694c004111b0ed29a71c1196c99557",
+      "scripts/data/navigation.js": "0a0436f5ad92ef9636daf70aa640a403dd9e35a9cfd97668bfdbab86b122259f",
+      "scripts/data/build.js": "bbfedb50465c83dcc4ef3bdb9c37a8b91b671955af7383a5a57570e3c8449be1",
+      "scripts/path.js": "49a5fb66e645d9a71f37874b8034598c167c7270ea7b2d0fc4d5cc75abdb6d73"
+    },
+    "RP": {
+      "manifest.json": "f6f2803d93b32f7972a29ba0d8d5999f33f3331a7b99c79e150620425c6d6942",
+      "entity/player.entity.json": "2f3afe7e4c6dec7f10bf090cf139f07a98bb2f473a4316a9ba625023fb52c1ae",
+      "textures/item_texture.json": "5096fb9aba1a79b88fa06c4b0299963176f930df1db86a9f4c98fbb6e883407f",
+      "animations/gps.route.animation.json": "cd179126e6a7476de95236cd1d647074e3985cd85360bbe9fe8c7a0c17bf4ec2",
+      "models/entity/gps.route.json": "4b5f393c3a3ec0b69c7c16dce4423fc26f7451cc8fc9f5b3b4c96c81ab74aa7b",
+      "render_controllers/gps.route.render_controllers.json": "3346e7c17c802306297df758ecbe33ab95eb2d787d8e55798ab942a0c43e3b35",
+      "models/entity/minimap.json": "f47b07620940f73826695d56a5a8bf607c3646f9270f3a94fa23c3450086531e",
+      "animations/minimap.animation.json": "1cfbc8fbc9dbf7afe66cc60c5bc693322b34de4e58611897843197dc95690873",
+      "ui/hud_screen.json": "91e572933f00297534dbd9de03665487022e84bf3eda31383db95c263a04e70a",
+      "ui/pause_screen.json": "a4c91f7adf4033009d85c698f2b9e913b58c38f4a2c4ee6106f99492e530926c",
+      "textures/minimap/gps_frame.png": "45e47700eaf4627556c29288fc4dcf8fb5962bf8927c3bb9a70ab99d418be36e",
+      "textures/minimap/gps_route.png": "743ffb8855125640271c83e7c0353bef7e22b04f009fc096cdb95276e1a0ecaa",
+      "textures/minimap/gps_route_outline.png": "e7658f92d9c7b60316abd9b22096742b6ca1469b9458e2377e7ebab369ce1af0",
+      "animation_controllers/player.minimap.animation_controllers.json": "cbc6f3dbcda69c9c964c40196f922cd22c203547962938b4c891046fbf1ec557",
+      "render_controllers/minimap.render_controller.json": "21070c0d354aebab70e8d2f24633efe2ee108a8395e2e63eb19f93abee36bbbe"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Coptaine GPS 1.1.17 — RP traçado suave",
+    "description": "Minimapa original: Coptaine. Extensão GPS: rotas pelas ruas cadastradas.",
+    "uuid": "e5f52a7c-b4f3-58ab-9989-f5de7f731a37",
+    "version": [
+      1,
+      1,
+      17
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      130
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "d9a47e7e-fd68-5d61-a453-c37bdfffdeac",
+      "version": [
+        1,
+        1,
+        17
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "1e92f2bb-f0b8-5af6-b74d-537075d8abba",
+      "version": [
+        1,
+        1,
+        17
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Coptaine"
+    ],
+    "url": "https://mcpedl.com/coptaine/"
+  }
+}

@@ -1,0 +1,340 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "minecraft:player",
+   "materials": {
+    "default": "entity_alphatest",
+    "cape": "entity_alphatest",
+    "animated": "player_animated",
+    "map": "map",
+    "spectator": "player_spectator"
+   },
+   "textures": {
+    "default": "textures/entity/steve",
+    "cape": "textures/entity/cape_invisible",
+    "minimap": "textures/minimap/world_map",
+    "minimap_bg": "textures/minimap/gps_frame",
+    "minimap_self": "textures/minimap/self",
+    "minimap_self2": "textures/minimap/self2",
+    "minimap_npc1": "textures/minimap/npc1",
+    "minimap_npc2": "textures/minimap/npc2",
+    "minimap_npc3": "textures/minimap/npc3",
+    "minimap_npc4": "textures/minimap/npc4",
+    "minimap_npc5": "textures/minimap/npc5",
+    "minimap_npc6": "textures/minimap/npc6",
+    "minimap_npc7": "textures/minimap/npc7",
+    "minimap_npc8": "textures/minimap/npc8",
+    "minimap_npc9": "textures/minimap/npc9",
+    "minimap_npc10": "textures/minimap/npc10",
+    "gps_route": "textures/minimap/gps_route",
+    "gps_target": "textures/minimap/gps_target",
+    "gps_route_outline": "textures/minimap/gps_route_outline"
+   },
+   "geometry": {
+    "default": "geometry.humanoid.custom",
+    "cape": "geometry.cape",
+    "minimap": "geometry.minimap",
+    "minimap_self": "geometry.minimap.self",
+    "minimap_npc1": "geometry.minimap.npc1",
+    "minimap_npc2": "geometry.minimap.npc2",
+    "minimap_npc3": "geometry.minimap.npc3",
+    "minimap_npc4": "geometry.minimap.npc4",
+    "minimap_npc5": "geometry.minimap.npc5",
+    "minimap_npc6": "geometry.minimap.npc6",
+    "minimap_npc7": "geometry.minimap.npc7",
+    "minimap_npc8": "geometry.minimap.npc8",
+    "minimap_npc9": "geometry.minimap.npc9",
+    "minimap_npc10": "geometry.minimap.npc10",
+    "gps_route": "geometry.coptaine.gps.route",
+    "gps_target": "geometry.coptaine.gps.target",
+    "gps_route_outline": "geometry.coptaine.gps.route.outline"
+   },
+   "scripts": {
+    "scale": "0.9375",
+    "initialize": [
+     "variable.is_holding_right = 0.0;",
+     "variable.is_blinking = 0.0;",
+     "variable.last_blink_time = 0.0;",
+     "variable.hand_bob = 0.0;",
+     "variable.melee_spear_equipped = 0.0;",
+     "variable.res_x = 2736;",
+     "variable.res_z = 3168;",
+     "variable.cor_x = -2001;",
+     "variable.cor_z = -1153;",
+     "variable.npc1_x = 12;",
+     "variable.npc1_z = 49;",
+     "variable.npc2_x = 122;",
+     "variable.npc2_z = 108;",
+     "variable.npc3_x = 247;",
+     "variable.npc3_z = 94;",
+     "variable.npc4_x = 339;",
+     "variable.npc4_z = 78;",
+     "variable.npc5_x = 475;",
+     "variable.npc5_z = 2;",
+     "variable.npc6_x = 378;",
+     "variable.npc6_z = -100;",
+     "variable.npc7_x = 239;",
+     "variable.npc7_z = -118;",
+     "variable.npc8_x = 150;",
+     "variable.npc8_z = -44;",
+     "variable.npc9_x = 225;",
+     "variable.npc9_z = -29;",
+     "variable.npc10_x = 282;",
+     "variable.npc10_z = 24;",
+     "variable.self_scale_min = 0.55;",
+     "variable.self_scale_max = 0.75;",
+     "variable.npc_scale_min = 0.55;",
+     "variable.npc_scale_max = 0.75;",
+     "variable.block_min = 128;",
+     "variable.zoom_min = 0;",
+     "variable.zoom_max = 1;",
+     "variable.zoom_speed = 0.9;",
+     "variable.zoom = 0;",
+     "variable.config_bound_to_edges = true;",
+     "v.gps_world_seen = 0;",
+     "variable.gps_hud_scale = 1.18;",
+     "variable.gps_zoom_factor = 1.2;",
+     "variable.gps_resource_revision = 120;",
+     "variable.gps_render = 0;",
+     "variable.gps_has_line = 0;",
+     "variable.gps_target_x = 0;",
+     "variable.gps_target_y = 0;"
+    ],
+    "pre_animation": [
+     "variable.melee_spear_equipped = query.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_spear');",
+     "variable.helmet_layer_visible = !query.has_head_gear;",
+     "variable.leg_layer_visible = 1.0;",
+     "variable.boot_layer_visible = 1.0;",
+     "variable.chest_layer_visible = 1.0;",
+     "variable.attack_body_rot_y = Math.sin(360*Math.sqrt(variable.attack_time)) * 5.0;",
+     "variable.tcos0 = (math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;",
+     "variable.first_person_rotation_factor = math.sin((1 - variable.attack_time) * 180.0);",
+     "variable.hand_bob = query.life_time < 0.01 ? 0.0 : variable.hand_bob + ((query.is_on_ground && query.is_alive ? math.clamp(math.sqrt(math.pow(query.position_delta(0), 2.0) + math.pow(query.position_delta(2), 2.0)), 0.0, 0.1) : 0.0) - variable.hand_bob) * 0.02;",
+     "variable.map_angle = math.clamp(1 - variable.player_x_rotation / 45.1, 0.0, 1.0);",
+     "variable.item_use_normalized = query.main_hand_item_max_duration > 0.0 ? query.main_hand_item_use_duration / query.main_hand_item_max_duration : 0.0;",
+     "variable.riding_y_offset = query.is_riding_any_entity_of_type('minecraft:minecart', 'minecraft:boat', 'minecraft:chest_boat', 'minecraft:strider') ? -3.0 : 0.0;",
+     "!q.is_in_ui ? { v.gps_world_seen = 1; v.gps_world_x = q.position(0); v.gps_world_z = q.position(2); v.gps_world_swimming = q.is_swimming; v.gps_world_spectator = q.is_spectator; v.gps_world_sneaking = q.is_sneaking; v.gps_world_sprinting = q.is_sprinting; v.gps_world_using_item = q.is_using_item; v.gps_world_riding = q.is_riding; v.gps_world_riding_yaw = v.gps_world_riding ? q.target_y_rotation : 0; };",
+     "!q.is_in_ui ? { v.gps_supported = q.has_property('coptaine:gps_schema') ? q.property('coptaine:gps_schema') == 120 : 0; v.gps_on = v.gps_supported ? q.property('coptaine:gps_on') : 0; v.gps_map_ok = v.gps_supported ? q.property('coptaine:gps_dimension_ok') : 1; t.hand = q.is_item_name_any('slot.weapon.mainhand', 0, 'coptaine:minimap'); variable.minimap = v.gps_map_ok && (v.gps_on || t.hand || q.is_item_name_any('slot.weapon.offhand', 0, 'coptaine:minimap')); (t.hand && q.is_using_item) ? { v.zoom = math.clamp(v.zoom + (q.is_sneaking ? -1 : 1) * v.zoom_speed * q.delta_time, v.zoom_min, v.zoom_max); }; v.gps_render = v.gps_supported && v.gps_on && v.minimap; v.gps_has_line = 0; };",
+     "(!q.is_in_ui && v.minimap) ? { variable.zoom_x = math.lerp((variable.block_min / variable.gps_zoom_factor) / variable.res_x, math.clamp(variable.res_z / variable.res_x, 0, 1.0), variable.zoom); };",
+     "(!q.is_in_ui && v.minimap) ? { variable.zoom_z = math.lerp((variable.block_min / variable.gps_zoom_factor) / variable.res_z, math.clamp(variable.res_x / variable.res_z, 0, 1.0), variable.zoom); };",
+     "(!q.is_in_ui && v.minimap) ? { variable.min_x = variable.cor_x + (variable.zoom_x * variable.res_x / 2) + 0.0001; };",
+     "(!q.is_in_ui && v.minimap) ? { variable.min_z = variable.cor_z + (variable.zoom_z * variable.res_z / 2) + 0.0001; };",
+     "(!q.is_in_ui && v.minimap) ? { variable.max_x = variable.cor_x + (variable.res_x - (variable.zoom_x * variable.res_x / 2)) + 0.0001; };",
+     "(!q.is_in_ui && v.minimap) ? { variable.max_z = variable.cor_z + (variable.res_z - (variable.zoom_z * variable.res_z / 2)) + 0.0001; };",
+     "(!q.is_in_ui && v.minimap) ? { variable.max_offset_x = (variable.res_x - (variable.res_x * variable.zoom_x)) / variable.res_x; };",
+     "(!q.is_in_ui && v.minimap) ? { variable.max_offset_z = (variable.res_z - (variable.res_z * variable.zoom_z)) / variable.res_z; };",
+     "(!q.is_in_ui && v.minimap) ? { variable.x_cal = 16 / (variable.zoom_x * variable.res_x); };",
+     "(!q.is_in_ui && v.minimap) ? { variable.z_cal = 16 / (variable.zoom_z * variable.res_z); };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_cx = v.config_bound_to_edges ? math.clamp(q.position(0), v.min_x, v.max_x) : q.position(0); v.gps_cz = v.config_bound_to_edges ? math.clamp(q.position(2), v.min_z, v.max_z) : q.position(2); t.a = q.property('coptaine:gps_anchor'); v.gps_ox = (v.cor_x - v.gps_cx) + ((math.mod(t.a, 1024) * 32) - 128); v.gps_oz = (v.gps_cz - v.cor_z) - ((math.floor(t.a / 1024) * 32) - 128); };",
+     "(!q.is_in_ui && v.gps_render) ? { t.p = q.property('coptaine:gps_target'); (t.p >= 0) ? { t.dx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.dy = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.dx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.dy = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; t.f = math.min(1, 7.6 / math.max(math.max(math.abs(t.dx), math.abs(t.dy)), 0.000001)); v.gps_target_x = t.dx * t.f; v.gps_target_y = t.dy * t.f; };",
+     "(!q.is_in_ui && v.gps_render) ? { t.p = q.property('coptaine:gps_p0'); v.gps_pp = t.p; (t.p >= 0) ? { v.gps_qx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; v.gps_qy = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; v.gps_qx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; v.gps_qy = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_c0_x = v.gps_qx; v.gps_c0_y = v.gps_qy; v.gps_c0 = (t.p != q.property('coptaine:gps_p1') || t.p != q.property('coptaine:gps_p25')) && math.abs(v.gps_qx) < 7.7 && math.abs(v.gps_qy) < 7.7; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s1_len = 0; v.gps_c1 = 0; t.p = q.property('coptaine:gps_p1'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s1_x = t.ax + (t.dx * t.m); v.gps_s1_y = t.ay + (t.dy * t.m); v.gps_s1_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s1_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c1 = 1; v.gps_c1_x = t.bx; v.gps_c1_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s2_len = 0; v.gps_c2 = 0; t.p = q.property('coptaine:gps_p2'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s2_x = t.ax + (t.dx * t.m); v.gps_s2_y = t.ay + (t.dy * t.m); v.gps_s2_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s2_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c2 = 1; v.gps_c2_x = t.bx; v.gps_c2_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s3_len = 0; v.gps_c3 = 0; t.p = q.property('coptaine:gps_p3'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s3_x = t.ax + (t.dx * t.m); v.gps_s3_y = t.ay + (t.dy * t.m); v.gps_s3_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s3_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c3 = 1; v.gps_c3_x = t.bx; v.gps_c3_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s4_len = 0; v.gps_c4 = 0; t.p = q.property('coptaine:gps_p4'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s4_x = t.ax + (t.dx * t.m); v.gps_s4_y = t.ay + (t.dy * t.m); v.gps_s4_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s4_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c4 = 1; v.gps_c4_x = t.bx; v.gps_c4_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s5_len = 0; v.gps_c5 = 0; t.p = q.property('coptaine:gps_p5'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s5_x = t.ax + (t.dx * t.m); v.gps_s5_y = t.ay + (t.dy * t.m); v.gps_s5_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s5_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c5 = 1; v.gps_c5_x = t.bx; v.gps_c5_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s6_len = 0; v.gps_c6 = 0; t.p = q.property('coptaine:gps_p6'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s6_x = t.ax + (t.dx * t.m); v.gps_s6_y = t.ay + (t.dy * t.m); v.gps_s6_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s6_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c6 = 1; v.gps_c6_x = t.bx; v.gps_c6_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s7_len = 0; v.gps_c7 = 0; t.p = q.property('coptaine:gps_p7'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s7_x = t.ax + (t.dx * t.m); v.gps_s7_y = t.ay + (t.dy * t.m); v.gps_s7_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s7_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c7 = 1; v.gps_c7_x = t.bx; v.gps_c7_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s8_len = 0; v.gps_c8 = 0; t.p = q.property('coptaine:gps_p8'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s8_x = t.ax + (t.dx * t.m); v.gps_s8_y = t.ay + (t.dy * t.m); v.gps_s8_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s8_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c8 = 1; v.gps_c8_x = t.bx; v.gps_c8_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s9_len = 0; v.gps_c9 = 0; t.p = q.property('coptaine:gps_p9'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s9_x = t.ax + (t.dx * t.m); v.gps_s9_y = t.ay + (t.dy * t.m); v.gps_s9_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s9_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c9 = 1; v.gps_c9_x = t.bx; v.gps_c9_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s10_len = 0; v.gps_c10 = 0; t.p = q.property('coptaine:gps_p10'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s10_x = t.ax + (t.dx * t.m); v.gps_s10_y = t.ay + (t.dy * t.m); v.gps_s10_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s10_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c10 = 1; v.gps_c10_x = t.bx; v.gps_c10_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s11_len = 0; v.gps_c11 = 0; t.p = q.property('coptaine:gps_p11'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s11_x = t.ax + (t.dx * t.m); v.gps_s11_y = t.ay + (t.dy * t.m); v.gps_s11_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s11_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c11 = 1; v.gps_c11_x = t.bx; v.gps_c11_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s12_len = 0; v.gps_c12 = 0; t.p = q.property('coptaine:gps_p12'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s12_x = t.ax + (t.dx * t.m); v.gps_s12_y = t.ay + (t.dy * t.m); v.gps_s12_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s12_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c12 = 1; v.gps_c12_x = t.bx; v.gps_c12_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s13_len = 0; v.gps_c13 = 0; t.p = q.property('coptaine:gps_p13'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s13_x = t.ax + (t.dx * t.m); v.gps_s13_y = t.ay + (t.dy * t.m); v.gps_s13_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s13_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c13 = 1; v.gps_c13_x = t.bx; v.gps_c13_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s14_len = 0; v.gps_c14 = 0; t.p = q.property('coptaine:gps_p14'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s14_x = t.ax + (t.dx * t.m); v.gps_s14_y = t.ay + (t.dy * t.m); v.gps_s14_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s14_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c14 = 1; v.gps_c14_x = t.bx; v.gps_c14_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s15_len = 0; v.gps_c15 = 0; t.p = q.property('coptaine:gps_p15'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s15_x = t.ax + (t.dx * t.m); v.gps_s15_y = t.ay + (t.dy * t.m); v.gps_s15_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s15_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c15 = 1; v.gps_c15_x = t.bx; v.gps_c15_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s16_len = 0; v.gps_c16 = 0; t.p = q.property('coptaine:gps_p16'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s16_x = t.ax + (t.dx * t.m); v.gps_s16_y = t.ay + (t.dy * t.m); v.gps_s16_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s16_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c16 = 1; v.gps_c16_x = t.bx; v.gps_c16_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s17_len = 0; v.gps_c17 = 0; t.p = q.property('coptaine:gps_p17'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s17_x = t.ax + (t.dx * t.m); v.gps_s17_y = t.ay + (t.dy * t.m); v.gps_s17_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s17_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c17 = 1; v.gps_c17_x = t.bx; v.gps_c17_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s18_len = 0; v.gps_c18 = 0; t.p = q.property('coptaine:gps_p18'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s18_x = t.ax + (t.dx * t.m); v.gps_s18_y = t.ay + (t.dy * t.m); v.gps_s18_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s18_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c18 = 1; v.gps_c18_x = t.bx; v.gps_c18_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s19_len = 0; v.gps_c19 = 0; t.p = q.property('coptaine:gps_p19'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s19_x = t.ax + (t.dx * t.m); v.gps_s19_y = t.ay + (t.dy * t.m); v.gps_s19_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s19_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c19 = 1; v.gps_c19_x = t.bx; v.gps_c19_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s20_len = 0; v.gps_c20 = 0; t.p = q.property('coptaine:gps_p20'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s20_x = t.ax + (t.dx * t.m); v.gps_s20_y = t.ay + (t.dy * t.m); v.gps_s20_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s20_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c20 = 1; v.gps_c20_x = t.bx; v.gps_c20_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s21_len = 0; v.gps_c21 = 0; t.p = q.property('coptaine:gps_p21'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s21_x = t.ax + (t.dx * t.m); v.gps_s21_y = t.ay + (t.dy * t.m); v.gps_s21_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s21_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c21 = 1; v.gps_c21_x = t.bx; v.gps_c21_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s22_len = 0; v.gps_c22 = 0; t.p = q.property('coptaine:gps_p22'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s22_x = t.ax + (t.dx * t.m); v.gps_s22_y = t.ay + (t.dy * t.m); v.gps_s22_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s22_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c22 = 1; v.gps_c22_x = t.bx; v.gps_c22_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s23_len = 0; v.gps_c23 = 0; t.p = q.property('coptaine:gps_p23'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s23_x = t.ax + (t.dx * t.m); v.gps_s23_y = t.ay + (t.dy * t.m); v.gps_s23_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s23_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c23 = 1; v.gps_c23_x = t.bx; v.gps_c23_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s24_len = 0; v.gps_c24 = 0; t.p = q.property('coptaine:gps_p24'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s24_x = t.ax + (t.dx * t.m); v.gps_s24_y = t.ay + (t.dy * t.m); v.gps_s24_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s24_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c24 = 1; v.gps_c24_x = t.bx; v.gps_c24_y = t.by; }; }; }; };",
+     "(!q.is_in_ui && v.gps_render) ? { v.gps_s25_len = 0; v.gps_c25 = 0; t.p = q.property('coptaine:gps_p25'); (t.p != v.gps_pp) ? { v.gps_pp = t.p; t.ax = v.gps_qx; t.ay = v.gps_qy; (t.p >= 0) ? { t.bx = (v.gps_ox + (math.mod(t.p, 1024) * 0.25)) * v.x_cal; t.by = (v.gps_oz - (math.floor(t.p / 1024) * 0.25)) * v.z_cal; } : { t.c = -1 - t.p; t.bx = ((v.cor_x - v.gps_cx) + (math.mod(t.c, 1024) * v.res_x / 1023)) * v.x_cal; t.by = ((v.gps_cz - v.cor_z) - (math.floor(t.c / 1024) * v.res_z / 1023)) * v.z_cal; }; v.gps_qx = t.bx; v.gps_qy = t.by; t.dx = t.bx - t.ax; t.dy = t.by - t.ay; t.enter = 0; t.exit = 1; (math.abs(t.dx) < 0.000001) ? { (math.abs(t.ax) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ax) / t.dx; t.v = (7.7 - t.ax) / t.dx; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (math.abs(t.dy) < 0.000001) ? { (math.abs(t.ay) > 7.7) ? { t.exit = 0; }; } : { t.u = (-7.7 - t.ay) / t.dy; t.v = (7.7 - t.ay) / t.dy; t.enter = math.max(t.enter, math.min(t.u, t.v)); t.exit = math.min(t.exit, math.max(t.u, t.v)); }; (t.exit > t.enter) ? { t.m = (t.enter + t.exit) / 2; v.gps_s25_x = t.ax + (t.dx * t.m); v.gps_s25_y = t.ay + (t.dy * t.m); v.gps_s25_angle = math.atan2(t.ay - t.by, t.dx); v.gps_s25_len = math.sqrt((t.dx * t.dx) + (t.dy * t.dy)) * (t.exit - t.enter); v.gps_has_line = 1; (t.exit >= 1) ? { v.gps_c25 = 1; v.gps_c25_x = t.bx; v.gps_c25_y = t.by; }; }; }; };"
+    ],
+    "animate": [
+     "root",
+     {
+      "minimap.bound_to_edges": "v.gps_world_seen ? (variable.config_bound_to_edges) : 0"
+     },
+     {
+      "minimap.not_bound_to_edges": "v.gps_world_seen ? (!variable.config_bound_to_edges) : 0"
+     },
+     {
+      "minimap_root": "v.gps_world_seen ? (1) : 0"
+     },
+     {
+      "gps_route": "v.gps_world_seen ? (v.gps_render) : 0"
+     },
+     {
+      "gps_target": "v.gps_world_seen ? (v.gps_render) : 0"
+     }
+    ],
+    "variables": {
+     "variable.fp_melee_spear_use_attachable_rotation_z": "public",
+     "variable.tp_melee_spear_use_attachable_rotation_z": "public",
+     "variable.fp_melee_spear_attack_attachable_rotation_z": "public",
+     "variable.tp_melee_spear_attack_attachable_position_z": "public",
+     "variable.attack_time": "public",
+     "variable.item_use_normalized": "public"
+    },
+    "should_update_effects_offscreen": "1.0"
+   },
+   "animations": {
+    "root": "controller.animation.player.root",
+    "base_controller": "controller.animation.player.base",
+    "humanoid_base_pose": "animation.humanoid.base_pose",
+    "look_at_target": "controller.animation.humanoid.look_at_target",
+    "look_at_target_ui": "animation.player.look_at_target.ui",
+    "look_at_target_default": "animation.humanoid.look_at_target.default",
+    "look_at_target_gliding": "animation.humanoid.look_at_target.gliding",
+    "look_at_target_swimming": "animation.humanoid.look_at_target.swimming",
+    "look_at_target_inverted": "animation.player.look_at_target.inverted",
+    "cape": "animation.player.cape",
+    "move.arms": "animation.player.move.arms",
+    "move.legs": "animation.player.move.legs",
+    "swimming": "animation.player.swim",
+    "swimming.legs": "animation.player.swim.legs",
+    "riding.arms": "animation.player.riding.arms",
+    "riding.legs": "animation.player.riding.legs",
+    "holding": "animation.player.holding",
+    "brandish_spear": "animation.humanoid.brandish_spear",
+    "charging": "animation.humanoid.charging",
+    "attack.positions": "animation.player.attack.positions",
+    "attack.rotations": "animation.player.attack.rotations",
+    "sneaking": "animation.player.sneaking",
+    "bob": "animation.player.bob",
+    "damage_nearby_mobs": "animation.humanoid.damage_nearby_mobs",
+    "fishing_rod": "animation.humanoid.fishing_rod",
+    "use_item_progress": "animation.humanoid.use_item_progress",
+    "skeleton_attack": "animation.skeleton.attack",
+    "sleeping": "animation.player.sleeping",
+    "first_person_base_pose": "animation.player.first_person.base_pose",
+    "first_person_empty_hand": "animation.player.first_person.empty_hand",
+    "first_person_swap_item": "animation.player.first_person.swap_item",
+    "first_person_attack_controller": "controller.animation.player.first_person_attack",
+    "first_person_attack_rotation": "animation.player.first_person.attack_rotation",
+    "first_person_vr_attack_rotation": "animation.player.first_person.vr_attack_rotation",
+    "first_person_map_controller": "controller.animation.player.first_person_map",
+    "first_person_map_hold": "animation.player.first_person.map_hold",
+    "first_person_map_hold_attack": "animation.player.first_person.map_hold_attack",
+    "first_person_map_hold_off_hand": "animation.player.first_person.map_hold_off_hand",
+    "first_person_map_hold_main_hand": "animation.player.first_person.map_hold_main_hand",
+    "first_person_crossbow_equipped": "animation.player.first_person.crossbow_equipped",
+    "third_person_crossbow_equipped": "animation.player.crossbow_equipped",
+    "third_person_bow_equipped": "animation.player.bow_equipped",
+    "crossbow_hold": "animation.player.crossbow_hold",
+    "crossbow_controller": "controller.animation.player.crossbow",
+    "shield_block_main_hand": "animation.player.shield_block_main_hand",
+    "shield_block_off_hand": "animation.player.shield_block_off_hand",
+    "blink": "controller.animation.persona.blink",
+    "minimap.bound_to_edges": "animation.player.minimap.bound_to_edges",
+    "minimap.not_bound_to_edges": "animation.player.minimap.not_bound_to_edges",
+    "minimap_root": "controller.animation.player.minimap_root",
+    "minimap_zoom": "controller.animation.player.minimap_zoom",
+    "minimap_setup": "animation.player.minimap.setup",
+    "minimap_on": "animation.player.minimap.turn_on",
+    "minimap_off": "animation.player.minimap.turn_off",
+    "gps_route": "animation.coptaine.gps.route",
+    "gps_target": "animation.coptaine.gps.target",
+    "hudplayer": "controller.animation.player.hudplayer",
+    "bow_and_arrow": "animation.humanoid.bow_and_arrow",
+    "first_person_attack_rotation_item": "animation.player.first_person.attack_rotation_item",
+    "first_person_walk": "animation.player.first_person.walk",
+    "first_person_crossbow_hold": "animation.player.first_person.crossbow_hold",
+    "first_person_breathing_bob": "animation.player.first_person.breathing_bob",
+    "holding_spyglass": "animation.humanoid.holding_spyglass",
+    "first_person_shield_block": "animation.player.first_person.shield_block",
+    "tooting_goat_horn": "animation.humanoid.tooting_goat_horn",
+    "holding_brush": "animation.humanoid.holding_brush",
+    "brushing": "animation.humanoid.brushing",
+    "crawling": "animation.player.crawl",
+    "crawling.legs": "animation.player.crawl.legs",
+    "swimming.no_right_arm": "animation.player.swim.no_right_arm",
+    "crawling.no_right_arm": "animation.player.crawl.no_right_arm",
+    "riding.root": "animation.player.riding.root",
+    "holding_heavy_core": "animation.player.holding_heavy_core",
+    "first_person_melee_spear_use": "animation.player.first_person.melee_spear_use",
+    "first_person_melee_spear_hold": "animation.player.first_person.melee_spear_hold",
+    "first_person_melee_spear_attack": "animation.player.first_person.melee_spear_attack",
+    "first_person_melee_spear_controller": "controller.animation.player.first_person_melee_spear",
+    "third_person_melee_spear_use": "animation.humanoid.melee_spear_use",
+    "third_person_melee_spear_hold": "animation.humanoid.melee_spear_hold",
+    "third_person_melee_spear_attack": "animation.player.melee_spear_attack",
+    "third_person_melee_spear_controller": "controller.animation.player.melee_spear"
+   },
+   "render_controllers": [
+    {
+     "controller.render.player.first_person_spectator": "variable.is_first_person && query.is_spectator"
+    },
+    {
+     "controller.render.player.third_person_spectator": "!variable.is_first_person && !variable.map_face_icon && query.is_spectator"
+    },
+    {
+     "controller.render.player.first_person": "variable.is_first_person && !query.is_spectator"
+    },
+    {
+     "controller.render.player.third_person": "!variable.is_first_person && !variable.map_face_icon && !query.is_spectator"
+    },
+    {
+     "controller.render.player.map": "variable.map_face_icon"
+    },
+    {
+     "controller.render.minimap.bound_to_edges": "v.gps_world_seen ? (variable.config_bound_to_edges && query.life_time >= 5.0 && !v.gps_world_swimming && query.is_in_ui && !v.gps_world_spectator) : 0"
+    },
+    {
+     "controller.render.minimap.not_bound_to_edges": "v.gps_world_seen ? (!variable.config_bound_to_edges && query.life_time >= 5.0 && !v.gps_world_swimming && query.is_in_ui && !v.gps_world_spectator) : 0"
+    },
+    {
+     "controller.render.coptaine.gps.route_outline": "v.gps_world_seen ? (v.gps_has_line && v.gps_render && query.life_time >= 5.0 && !v.gps_world_swimming && query.is_in_ui && !v.gps_world_spectator) : 0"
+    },
+    {
+     "controller.render.coptaine.gps.route": "v.gps_world_seen ? (v.gps_has_line && v.gps_render && query.life_time >= 5.0 && !v.gps_world_swimming && query.is_in_ui && !v.gps_world_spectator) : 0"
+    },
+    {
+     "controller.render.minimap_bg": "v.gps_world_seen ? (query.life_time >= 5.0 && !v.gps_world_swimming && query.is_in_ui && !v.gps_world_spectator) : 0"
+    },
+    {
+     "controller.render.minimap.self": "v.gps_world_seen ? (query.life_time >= 5.0 && !v.gps_world_swimming && query.is_in_ui && !v.gps_world_spectator) : 0"
+    },
+    {
+     "controller.render.minimap.npc1": "v.gps_world_seen ? (query.life_time >= 5.0 && !v.gps_world_swimming && query.is_in_ui && !v.gps_world_spectator) : 0"
+    },
+    {
+     "controller.render.minimap.npc2": "v.gps_world_seen ? (query.life_time >= 5.0 && !v.gps_world_swimming && query.is_in_ui && !v.gps_world_spectator) : 0"
+    },
+    {
+     "controller.render.minimap.npc3": "v.gps_world_seen ? (query.life_time >= 5.0 && !v.gps_world_swimming && query.is_in_ui && !v.gps_world_spectator) : 0"
+    },
+    {
+     "controller.render.minimap.npc4": "v.gps_world_seen ? (query.life_time >= 5.0 && !v.gps_world_swimming && query.is_in_ui && !v.gps_world_spectator) : 0"
+    },
+    {
+     "controller.render.minimap.npc5": "v.gps_world_seen ? (query.life_time >= 5.0 && !v.gps_world_swimming && query.is_in_ui && !v.gps_world_spectator) : 0"
+    },
+    {
+     "controller.render.minimap.npc6": "v.gps_world_seen ? (query.life_time >= 5.0 && !v.gps_world_swimming && query.is_in_ui && !v.gps_world_spectator) : 0"
+    },
+    {
+     "controller.render.minimap.npc7": "v.gps_world_seen ? (query.life_time >= 5.0 && !v.gps_world_swimming && query.is_in_ui && !v.gps_world_spectator) : 0"
+    },
+    {
+     "controller.render.minimap.npc8": "v.gps_world_seen ? (query.life_time >= 5.0 && !v.gps_world_swimming && query.is_in_ui && !v.gps_world_spectator) : 0"
+    },
+    {
+     "controller.render.minimap.npc9": "v.gps_world_seen ? (query.life_time >= 5.0 && !v.gps_world_swimming && query.is_in_ui && !v.gps_world_spectator) : 0"
+    },
+    {
+     "controller.render.minimap.npc10": "v.gps_world_seen ? (query.life_time >= 5.0 && !v.gps_world_swimming && query.is_in_ui && !v.gps_world_spectator) : 0"
+    },
+    {
+     "controller.render.coptaine.gps.target": "v.gps_world_seen ? (v.gps_render && query.life_time >= 5.0 && !v.gps_world_swimming && query.is_in_ui && !v.gps_world_spectator) : 0"
+    }
+   ],
+   "enable_attachables": true
+  }
+ }
+}
