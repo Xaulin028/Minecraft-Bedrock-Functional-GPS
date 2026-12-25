@@ -1,0 +1,64 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Coptaine GPS 1.1.17 — BP traçado suave",
+    "description": "Minimapa original: Coptaine. Extensão GPS: rotas pelas ruas cadastradas.",
+    "uuid": "1e92f2bb-f0b8-5af6-b74d-537075d8abba",
+    "version": [
+      1,
+      1,
+      17
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      130
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "95d31d80-bd9e-5d0c-9dfa-92132ce9af7e",
+      "version": [
+        1,
+        1,
+        17
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "891729e6-3df9-5b45-b954-d7b02771b43e",
+      "version": [
+        1,
+        1,
+        17
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e5f52a7c-b4f3-58ab-9989-f5de7f731a37",
+      "version": [
+        1,
+        1,
+        17
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Coptaine"
+    ],
+    "url": "https://mcpedl.com/coptaine/"
+  }
+}

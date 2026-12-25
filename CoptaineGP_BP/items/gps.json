@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:item": {
+    "description": {
+      "identifier": "coptaine:gps",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "coptaine_gps"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "GPS 1.1.17 — escolher destino"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:food": {
+        "can_always_eat": true,
+        "nutrition": 0,
+        "using_converts_to": "coptaine:gps"
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "use_duration": 0.15,
+        "movement_modifier": 1
+      }
+    }
+  }
+}

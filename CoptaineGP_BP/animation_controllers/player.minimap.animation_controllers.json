@@ -1,0 +1,27 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.player.minimap": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "run": "q.is_item_name_any('slot.weapon.mainhand', 0, 'coptaine:minimap')"
+            }
+          ]
+        },
+        "run": {
+          "on_entry": [
+            "/title @s actionbar Usar: afastar | Agachar + usar: aproximar | Destinos: item GPS"
+          ],
+          "transitions": [
+            {
+              "default": "!q.is_item_name_any('slot.weapon.mainhand', 0, 'coptaine:minimap')"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
